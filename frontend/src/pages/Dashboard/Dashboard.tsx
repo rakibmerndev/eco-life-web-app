@@ -80,31 +80,6 @@ const Dashboard: FC = (): JSX.Element => {
     );
   }
 
-  const getOrderStatusColor = (
-    status: Order["orderStatus"]
-  ): { bg: string; text: string } => {
-    const colors = {
-      pending: { bg: "bg-yellow-100", text: "text-yellow-800" },
-      processing: { bg: "bg-blue-100", text: "text-blue-800" },
-      shipped: { bg: "bg-orange-100", text: "text-orange-800" },
-      delivered: { bg: "bg-green-100", text: "text-green-800" },
-      cancelled: { bg: "bg-red-100", text: "text-red-800" },
-    };
-    return colors[status];
-  };
-
-  const getPaymentStatusColor = (
-    status: Order["paymentStatus"]
-  ): { bg: string; text: string } => {
-    const colors = {
-      pending: { bg: "bg-yellow-100", text: "text-yellow-800" },
-      completed: { bg: "bg-green-100", text: "text-green-800" },
-      failed: { bg: "bg-red-100", text: "text-red-800" },
-      refunded: { bg: "bg-gray-100", text: "text-gray-800" },
-    };
-    return colors[status];
-  };
-
   const totalSpent = orders?.reduce(
     (sum, order) => sum + order.totalPrice,
     0
@@ -287,36 +262,46 @@ const Dashboard: FC = (): JSX.Element => {
             </div>
           ) : (
             <div className="divide-y divide-gray-200">
-              {orders.map((order) => {
-                const orderStatusColors = getOrderStatusColor(
-                  order.orderStatus
-                );
-                const paymentStatusColors = getPaymentStatusColor(
-                  order.paymentStatus
-                );
-
-                return (
-                  <div key={order._id} className="p-6 md:p-8 hover:bg-gray-50 transition-colors">
-                    {/* Order Header */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-4">
-                      <div>
-                        <div className="flex items-center gap-3 mb-2">
-                          <h3 className="font-semibold text-gray-800 font-openSans">
-                            Order #{order._id.slice(-8).toUpperCase()}
-                          </h3>
-                          <span
-                            className={`px-3 py-1 rounded-full text-xs font-semibold ${orderStatusColors.bg} ${orderStatusColors.text}`}
-                          >
-                            {order.orderStatus.charAt(0).toUpperCase() +
-                              order.orderStatus.slice(1)}
-                          </span>
-                          <span
-                            className={`px-3 py-1 rounded-full text-xs font-semibold ${paymentStatusColors.bg} ${paymentStatusColors.text}`}
-                          >
-                            {order.paymentStatus.charAt(0).toUpperCase() +
-                              order.paymentStatus.slice(1)}
-                          </span>
-                        </div>
+              {orders.map((order) => (
+                <div key={order._id} className="p-6 md:p-8 hover:bg-gray-50 transition-colors">
+                  {/* Order Header */}
+                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-4">
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <h3 className="font-semibold text-gray-800 font-openSans">
+                          Order #{order._id.slice(-8).toUpperCase()}
+                        </h3>
+                        <span
+                          className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                            order.orderStatus === "pending"
+                              ? "bg-yellow-100 text-yellow-800"
+                              : order.orderStatus === "processing"
+                              ? "bg-blue-100 text-blue-800"
+                              : order.orderStatus === "shipped"
+                              ? "bg-orange-100 text-orange-800"
+                              : order.orderStatus === "delivered"
+                              ? "bg-green-100 text-green-800"
+                              : "bg-red-100 text-red-800"
+                          }`}
+                        >
+                          {order.orderStatus.charAt(0).toUpperCase() +
+                            order.orderStatus.slice(1)}
+                        </span>
+                        <span
+                          className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                            order.paymentStatus === "pending"
+                              ? "bg-yellow-100 text-yellow-800"
+                              : order.paymentStatus === "completed"
+                              ? "bg-green-100 text-green-800"
+                              : order.paymentStatus === "failed"
+                              ? "bg-red-100 text-red-800"
+                              : "bg-gray-100 text-gray-800"
+                          }`}
+                        >
+                          {order.paymentStatus.charAt(0).toUpperCase() +
+                            order.paymentStatus.slice(1)}
+                        </span>
+                      </div>
                         <p className="text-sm text-gray-500 font-openSans">
                           Placed on{" "}
                           {new Date(order.createdAt).toLocaleDateString(
@@ -400,8 +385,7 @@ const Dashboard: FC = (): JSX.Element => {
                       </div>
                     </div>
                   </div>
-                );
-              })}
+                ))}
             </div>
           )}
         </div>
