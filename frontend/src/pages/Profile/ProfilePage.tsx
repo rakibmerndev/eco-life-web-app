@@ -6,7 +6,8 @@ import { useCurrentUser } from "../../hooks/useCurrentUser";
 
 const ProfilePage: FC = (): JSX.Element => {
   const navigate = useNavigate();
-  const { user, authLoading, data, isLoading, refetch, updateUser } = useCurrentUser();
+  const { user, authLoading, data, isLoading, refetch, updateUser } =
+    useCurrentUser();
 
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -68,16 +69,22 @@ const ProfilePage: FC = (): JSX.Element => {
     try {
       updateUser(name, photoUrl || "");
 
-      const res = await axiosPublic.patch(`/users/?email=${user?.email}`, {
-        updatedUser: {
-          name,
-          imageUrl: photoUrl,
-          city,
-          postalCode,
-          streetAddress,
-          phoneNumber,
+      const res = await axiosPublic.patch(
+        `/users/?email=${user?.email}`,
+        {
+          updatedUser: {
+            name,
+            imageUrl: photoUrl,
+            city,
+            postalCode,
+            streetAddress,
+            phoneNumber,
+          },
         },
-      });
+        {
+          withCredentials: true,
+        },
+      );
 
       if (res.data.success) {
         toast.success("Profile updated successfully!");

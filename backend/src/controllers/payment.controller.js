@@ -12,11 +12,12 @@ export const handleCheckout = async (req, res) => {
       return res.status(400).json({ error: "No products provided" });
     }
 
-
     if (!process.env.CLIENT_URL) {
-      console.error("ERROR: CLIENT_URL is not defined in environment variables");
+      console.error(
+        "ERROR: CLIENT_URL is not defined in environment variables",
+      );
       return res.status(500).json({
-        error: "Server configuration error: CLIENT_URL not set"
+        error: "Server configuration error: CLIENT_URL not set",
       });
     }
 

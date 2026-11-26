@@ -5,6 +5,7 @@ import Blogs from "../pages/Blogs/Blogs.tsx";
 import Cart from "../pages/Cart/Cart.tsx";
 import Checkout from "../pages/Checkout/Checkout.tsx";
 import Contact from "../pages/Contact/Contact.tsx";
+import Dashboard from "../pages/Dashboard/Dashboard.tsx";
 import { ErrorPage } from "../pages/ErrorPage/ErrorPage.tsx";
 import ForgetPassword from "../pages/ForgetPassword/ForgetPassword.tsx";
 import Home from "../pages/Home/Home.tsx";
@@ -14,6 +15,7 @@ import ProductDetail from "../pages/ProductDetail/ProductDetail.tsx";
 import ProfilePage from "../pages/Profile/ProfilePage.tsx";
 import Register from "../pages/Register/Register.tsx";
 import Shop from "../pages/Shop/Shop.tsx";
+import SecureRoute from "./SecureRoute.tsx";
 
 const App = createBrowserRouter([
   {
@@ -71,7 +73,19 @@ const App = createBrowserRouter([
       },
       {
         path: "/profile",
-        element: <ProfilePage />,
+        element: (
+          <SecureRoute>
+            <ProfilePage />
+          </SecureRoute>
+        ),
+      },
+      {
+        path: "/dashboard",
+        element: (
+          <SecureRoute>
+            <Dashboard />
+          </SecureRoute>
+        ),
       },
     ],
   },

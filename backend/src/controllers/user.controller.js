@@ -1,3 +1,4 @@
+import { Order } from "../models/order.model.js";
 import { User } from "../models/user.model.js";
 
 export const createUser = async (req, res) => {
@@ -90,5 +91,24 @@ export const updateUser = async (req, res) => {
       message: "Server Error",
       error: error.message,
     });
+  }
+};
+
+// User Dashboard
+
+export const userDashboard = async (req, res) => {
+  const user = await User.findOne({ email: req.user.email });
+  const userId = user._id;
+
+  try {
+    const orders = await Order.find({ userId });
+
+    if (!orders) {
+      return res.status(404).json({ message: "Orders List not found!" });
+    }
+
+    res.status(200).json(orders);
+  } catch (error) {
+    res.status(500).json({ message: "Server Error", error: error.message });
   }
 };

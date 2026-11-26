@@ -19,7 +19,6 @@ export const verifyToken = async (req, res, next) => {
   }
 };
 
-
 export const verifyAdmin = async (req, res, next) => {
   const loggedUser = req.user;
 
